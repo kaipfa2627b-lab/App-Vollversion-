@@ -1,0 +1,238 @@
+:root {
+  --bg: #f4f8ff;
+  --surface-low: #f2f5fc;
+  --card: rgba(255, 255, 255, 0.82);
+  --text: #191b23;
+  --muted: #424754;
+  --primary: #0058be;
+  --primary-soft: #2170e4;
+  --cyan: #006a61;
+  --secondary-container: #86f2e4;
+  --secondary-on-container: #005049;
+  --amber: #8d4b00;
+  --amber-glow: #d97706;
+  --emerald: #16a34a;
+  --outline-variant: #c2c6d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.smoke-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(62% 54% at 14% 12%, rgba(96, 165, 250, 0.24) 0%, rgba(96, 165, 250, 0) 70%),
+    radial-gradient(56% 50% at 86% 18%, rgba(45, 212, 191, 0.22) 0%, rgba(45, 212, 191, 0) 72%),
+    radial-gradient(60% 48% at 50% 92%, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0) 72%),
+    linear-gradient(155deg, #f7faff 0%, #eef5ff 45%, #f2fbf9 100%);
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--secondary-container);
+  border: 1px solid rgba(0, 106, 97, 0.25);
+  color: var(--secondary-on-container);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.info-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.info-pill {
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  box-shadow: 0 8px 18px -6px rgba(33, 112, 228, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 34px -10px rgba(33, 112, 228, 0.2);
+}
+
+.accent-cyan { box-shadow: 0 14px 34px -10px rgba(33, 112, 228, 0.24); }
+.accent-violet { box-shadow: 0 14px 34px -10px rgba(14, 165, 233, 0.24); }
+.accent-pink { box-shadow: 0 14px 34px -10px rgba(217, 119, 6, 0.22); }
+.accent-emerald { box-shadow: 0 14px 34px -10px rgba(13, 148, 136, 0.22); }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.device-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.accent-violet .device-tag { color: var(--primary-soft); }
+.accent-pink .device-tag { color: var(--amber); }
+.accent-emerald .device-tag { color: var(--cyan); }
+
+.apk-size {
+  font-family: "Source Code Pro", ui-monospace, monospace;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--secondary-container);
+  color: var(--secondary-on-container);
+  font-weight: 600;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  flex: 1;
+}
+
+.meta-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+code {
+  font-family: "Source Code Pro", ui-monospace, monospace;
+  background: var(--surface-low);
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--primary);
+}
+
+.download-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(0, 88, 190, 0.4);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.accent-violet .download-btn { background: var(--primary-soft); color: #fff; }
+.accent-pink .download-btn { background: var(--amber); color: #fff; }
+.accent-emerald .download-btn { background: var(--cyan); color: #fff; }
+
+.download-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+details {
+  font-size: 0.86rem;
+  color: var(--muted);
+  border-top: 1px solid rgba(194, 198, 214, 0.45);
+  padding-top: 10px;
+}
+
+details summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+}
+
+details ol {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.server-hint {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 32px -10px rgba(33, 112, 228, 0.18);
+}
+
+pre {
+  font-family: "Source Code Pro", ui-monospace, monospace;
+  background: var(--surface-low);
+  color: var(--text);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(194, 198, 214, 0.55);
+  overflow-x: auto;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.86rem;
+}

@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$koolZZ.HS — Handy Dashboard (390px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'glass-border': '#FFFFFF',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'light-primary': '#0058BE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2170E4',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#005049',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F4F8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#F4F8FF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F5FC',
+        'light-surface-container': '#EAF0FA',
+        'light-surface-container-high': '#E2E9F6',
+        'light-on-surface': '#191B23',
+        'light-on-surface-variant': '#424754',
+        'light-outline': '#727785',
+        'light-outline-variant': '#C2C6D6',
+      },
+      borderRadius: {
+        'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', 'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .daylight-backdrop {
+      background:
+        radial-gradient(65% 58% at 12% 10%, rgba(59, 130, 246, 0.30) 0%, rgba(59, 130, 246, 0) 68%),
+        radial-gradient(58% 52% at 88% 14%, rgba(20, 184, 166, 0.26) 0%, rgba(20, 184, 166, 0) 70%),
+        radial-gradient(62% 50% at 52% 94%, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%),
+        linear-gradient(160deg, #EDF3FF 0%, #E3EEFC 48%, #E6F7F4 100%);
+    }
+    .spatial-grid {
+      background-image: radial-gradient(rgba(0, 88, 190, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 60%, transparent 100%);
+    }
+    .underglow-blue { background: radial-gradient(ellipse at center, rgba(33, 112, 228, 0.38) 0%, rgba(96, 165, 250, 0.18) 52%, transparent 76%); }
+    .depth-well {
+      background: linear-gradient(180deg, rgba(226, 233, 246, 0.62) 0%, rgba(242, 246, 253, 0.90) 100%);
+      box-shadow: inset 0 2px 6px rgba(15, 40, 90, 0.08), 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .depth-input {
+      background: rgba(245, 248, 255, 0.94);
+      box-shadow: inset 0 2px 4px rgba(15, 40, 90, 0.07), 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .depth-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 250, 255, 0.86) 100%);
+      backdrop-filter: blur(20px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 16px 32px -10px rgba(15, 48, 115, 0.16), 0 4px 10px -4px rgba(15, 48, 115, 0.08);
+    }
+    .depth-icon-tile {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F1F6FF 100%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 6px 14px -4px rgba(15, 50, 120, 0.18);
+    }
+    .depth-topbar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(246, 249, 255, 0.80) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px -6px rgba(15, 45, 110, 0.10);
+    }
+    .depth-dock {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 247, 255, 0.84) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 18px 36px -8px rgba(10, 42, 110, 0.25);
+    }
+    .depth-cta {
+      background: linear-gradient(180deg, #2170E4 0%, #0058BE 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 14px -4px rgba(0, 88, 190, 0.42);
+    }
+    .pokeball-btn {
+      background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.45) 0%, transparent 45%), linear-gradient(180deg, #EF4444 0%, #DC2626 46%, #1E293B 46%, #1E293B 54%, #F8FAFC 54%, #E2E8F0 100%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 22px -4px rgba(15, 45, 110, 0.30);
+      transition: filter 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+    }
+    .pokeball-btn.pokeball-inactive {
+      filter: grayscale(1) saturate(0.25) opacity(0.85);
+    }
+    .pokeball-core {
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8F0 100%);
+      border: 2.5px solid #1E293B;
+    }
+    .pokeball-behind {
+      z-index: -50 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: scale(0.96);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes liquidHeroIn { 0%{opacity:0;transform:scale(1.12) rotate(-2deg)} 50%{opacity:1;transform:scale(1.03) rotate(1deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
+    @keyframes liquidWordIn { 0%{opacity:0;transform:translateY(18px)} 100%{opacity:1;transform:translateY(0)} }
+    @keyframes liquidFadeSub { to { opacity: 1; } }
+    #liquid-smoke-intro-overlay.playing .ls-bg-img { animation: liquidHeroIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    #liquid-smoke-intro-overlay.playing .ls-title { animation: liquidWordIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards; }
+    #liquid-smoke-intro-overlay.playing .ls-sub { animation: liquidFadeSub 0.6s ease-out 0.9s forwards; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased relative overflow-x-hidden">
+
+  <div class="fixed inset-0 -z-30 pointer-events-none daylight-backdrop"></div>
+  <div class="fixed inset-0 -z-20 pointer-events-none spatial-grid"></div>
+
+  <!-- Mobile Topbar (390px optimiert, keine Überlappung) -->
+  <header class="w-full px-3 py-2.5 depth-topbar sticky top-0 z-30">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="relative w-9 h-9 rounded-xl overflow-hidden border-2 border-[#c084fc] shadow-sm bg-[#090414] shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-CI7GeD5nfVeQpSPzvVnCA_y17pvbUMcdm0Xn--sq0U1EXlIVFqGXvNwvabE37U-Uugc5MKtshOJ2LIv0LfBzLms5WjbjzH-6wiJSn2eODcmwHQVWOR0Nramjhq5fCRbtHVMYLp9TUziA37mmPv4O2sjslcayQ8VikE1mQ6kMTM45vM2cA-srdqSjRa-EWzvm4m7Lks2dxZ8FVhC_mJi1LddINbJ26Jwcdv26Mac9EfjgWVdm0J7FU3g" alt="$koolZZ.HS Team" class="w-full h-full object-cover contrast-125 saturate-150">
+          <span class="absolute top-0.5 right-0.5 w-3 h-3 rounded bg-[#a855f7] text-white text-[8px] font-bold flex items-center justify-center leading-none" style="font-family:&#39;Syne&#39;,sans-serif">$</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-base font-extrabold leading-none tracking-tight text-light-on-surface" style="font-family:&#39;Syne&#39;,sans-serif"><span class="text-[#a855f7]">$</span>koolZZ<span class="text-[#10b981]">.HS</span></span>
+          <span class="font-mono text-[10px] text-light-on-surface-variant tabular-nums mt-0.5">09:42 • Di, 8. Dez</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="playLiquidSmokeIntro()" class="depth-icon-tile px-2 py-1 rounded-full text-[11px] font-label font-semibold text-[#7e22ce] border border-[#c084fc]/60 inline-flex items-center gap-0.5">
+          <span class="material-symbols-outlined text-xs" aria-hidden="true">play_arrow</span>
+          <span>Intro</span>
+        </button>
+        <div class="depth-icon-tile flex items-center gap-1 px-2 py-1 rounded-full">
+          <span class="material-symbols-outlined text-xs text-light-on-surface" aria-hidden="true">wifi</span>
+          <span class="font-mono text-[11px] text-light-on-surface tabular-nums">100%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full px-3 pt-3 pb-28 flex flex-col gap-3.5 max-w-md mx-auto">
+
+    <!-- Charakter-Design Strip + 5-Design Switcher (horizontal scrollbar auf 390px) -->
+    <section aria-label="Design-Auswahl" class="depth-card rounded-xl p-2.5 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf3dMei0f60sq1bINWw-CdXdhVdkA_2vb_frzuJgvGLnugJoTKXd1CmArxW4emNQ9zxffPtVSluGSyhJl_zaQ6QFuF3VAILdHgjnYrJaCCCrqebOwELPPVQxPYB64VSQsfQMjDdWtwBYkKQJzRHtK42yALZzQ-lf-pWGXKtSyTyUneLO-lyNIBRZ0Vm60zlTJuMKEVuPyxgS8t8l2_l0oTmMIGwLxWe41tfCIn_pmNlvINyXRjk_sTwA" alt="Original Charakter" class="w-8 h-8 rounded-lg object-cover border border-white shadow-sm shrink-0">
+          <div class="leading-tight">
+            <span class="font-label text-[10px] uppercase text-light-secondary block">Charakter-Design 1/5</span>
+            <span class="font-title text-title-md text-light-on-surface">Original • Pflege-Stern</span>
+          </div>
+        </div>
+        <a href="../mobile-fachbuch-reader/MobileFachbuchReader.html" class="depth-icon-tile px-2.5 py-1 rounded-full font-label text-label-sm text-light-primary inline-flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">auto_stories</span>
+          <span>3D-Buch</span>
+        </a>
+      </div>
+      <nav aria-label="5 Designs wechseln" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <a href="../mobile-dashboard/MobileDashboard.html" class="depth-cta px-3 py-1 rounded-full font-label text-label-sm text-light-on-primary shrink-0">Original</a>
+        <a href="../design-feuerzeug/DesignFeuerzeug.html" class="depth-well px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface shrink-0">Feuerzeug</a>
+        <a href="../design-bud/DesignBud.html" class="depth-well px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface shrink-0">Bud</a>
+        <a href="../design-cone/DesignCone.html" class="depth-well px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface shrink-0">Cone</a>
+        <a href="../design-westcoast/DesignWestCoast.html" class="depth-well px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface shrink-0">West Coast</a>
+      </nav>
+    </section>
+
+    <!-- Widget 1: Fachbuch Pflegefachassistenz (Mobile 1-Spalten-Layout) -->
+    <article class="depth-card rounded-xl overflow-hidden flex flex-col">
+      <div class="depth-well p-3 flex flex-col gap-2 border-b border-light-outline-variant/40">
+        <img id="mob-book-spread" src="https://lh3.googleusercontent.com/aida/ALJJyrBIkf-lovCTSUsRhWq2UuUIZNljdu3BRTONJRQO7EmBjfb9-3mYYZXLWZGxANwTN0gnYbN5b09A6huAqXbDbMfqtxYb61bvqQBCuJKX9vQDYEDfnifKYYtINdRadtIXjuMh1xO8uzYeGtoBYm-0Xtybto2Nnffnt-FSVjy6GK5gCzuXoJajWe4RgZDYvUlV760EQh4Tzl2FyGSZpziGoEzqCT610zBEkazSICTYpA2IXB4QgtAnoTBZgebHBqfpJ55w" alt="Aufgeschlagenes Fachbuch" class="w-full h-36 object-cover rounded-md shadow-sm border border-white">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="flipMobSpread(-1)" class="depth-icon-tile px-2.5 py-1 rounded-md text-light-primary font-label text-label-sm inline-flex items-center gap-0.5">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_left</span>
+            <span>Zurück</span>
+          </button>
+          <span id="mob-spread-label" class="font-mono text-mono-md text-light-on-surface tabular-nums">S. 14–15</span>
+          <button type="button" onclick="flipMobSpread(1)" class="depth-icon-tile px-2.5 py-1 rounded-md text-light-primary font-label text-label-sm inline-flex items-center gap-0.5">
+            <span>Weiter</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm uppercase text-light-tertiary">Heute im Lernfokus</span>
+          <span id="mob-book-page" class="font-mono text-mono-md text-light-secondary tabular-nums">14 / 688 S.</span>
+        </div>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">Fachbuch Pflegefachassistenz</h2>
+        <div class="relative">
+          <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-base" aria-hidden="true">search</span>
+          <input type="search" aria-label="Fachbuch durchsuchen" placeholder="Fachbuch, CE-Ordner oder Notizen..." class="w-full pl-9 pr-3 py-2 rounded-md depth-input border border-light-outline-variant/65 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant">
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/40">
+          <span class="font-label text-label-sm text-light-tertiary">Lesezeichen: S. 14</span>
+          <a href="../mobile-fachbuch-reader/MobileFachbuchReader.html" class="depth-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-light-on-primary font-label text-label-md shrink-0">
+            <span>Weiterlesen</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">auto_stories</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Widget 2: Stundenplan — Klasse PFA 26.27b (Kein Umbruch in Buttons!) -->
+    <article class="depth-card rounded-xl p-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl text-light-primary" aria-hidden="true">calendar_month</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-light-primary block">Heute im Stundenplan</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Stundenplan PFA 26.27b</h2>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">4 Std.</span>
+      </div>
+      <div class="divide-y divide-light-outline-variant/40 border border-light-outline-variant/50 rounded-md depth-input">
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">08:00–09:30</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant text-right">LF 1.2 • Pflegeprozess</span>
+        </div>
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">09:45–11:15</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant text-right">LF 2.1 • Vitalzeichen</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/40">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Nächste Pause: 11:15</span>
+        <a href="../mobile-stundenplan/MobileStundenplan.html" class="depth-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-light-on-primary font-label text-label-md shrink-0">
+          <span>Stundenplan</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">calendar_month</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Widget 3: Hausaufgaben -->
+    <article class="depth-card rounded-xl p-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl text-light-secondary" aria-hidden="true">task_alt</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-light-secondary block">Aufgaben &amp; Abgaben</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Hausaufgaben</h2>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">2 offen</span>
+      </div>
+      <div class="divide-y divide-light-outline-variant/40 border border-light-outline-variant/50 rounded-md depth-input">
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-md text-light-tertiary tabular-nums shrink-0">Fr, 11. Dez</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant text-right">Reflexionsbogen • LF 1.2</span>
+        </div>
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">Mo, 14. Dez</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant text-right">Vitalzeichen-Protokoll</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/40">
+        <span class="font-label text-label-sm text-light-on-surface-variant">2 Aufgaben fällig</span>
+        <a href="../mobile-hausaufgaben/MobileHausaufgaben.html" class="depth-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-light-on-primary font-label text-label-md shrink-0">
+          <span>Aufgaben öffnen</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">checklist</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Widget 4: Schnell-Werkzeuge -->
+    <article class="depth-card rounded-xl p-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl text-light-tertiary" aria-hidden="true">document_scanner</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-light-tertiary block">Werkbank-Schublade</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Schnell-Werkzeuge</h2>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">3 aktiv</span>
+      </div>
+      <div class="divide-y divide-light-outline-variant/40 border border-light-outline-variant/50 rounded-md depth-input">
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-light-tertiary">Scanner</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Arbeitsblätter digitalisieren</span>
+        </div>
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-light-secondary">KI-Decks</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Lernkarten • Kapitel 1.2</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/40">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Offline bereit</span>
+        <a href="../mobile-scanner/MobileScanner.html" class="depth-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-light-on-primary font-label text-label-md shrink-0">
+          <span>Scanner öffnen</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">document_scanner</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Handy App-Grid (3 Spalten, alle Funktionen der Haupt-App) -->
+    <section aria-label="Alle App-Bereiche" class="depth-card rounded-xl p-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="font-title text-title-md text-light-on-surface">Alle Lernwerkbank-Apps</span>
+        <span class="font-mono text-label-sm text-light-secondary">9 Module</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5">
+        <a href="../mobile-fachbuch-reader/MobileFachbuchReader.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-primary">menu_book</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Fachbuch</span>
+        </a>
+        <a href="../mobile-ce-lernordner/MobileCELernordner.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-tertiary">folder_open</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">CE-Ordner</span>
+        </a>
+        <a href="../mobile-scanner/MobileScanner.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-primary">document_scanner</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Scanner</span>
+        </a>
+        <a href="../mobile-stundenplan/MobileStundenplan.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-primary">calendar_month</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Stundenplan</span>
+        </a>
+        <a href="../mobile-hausaufgaben/MobileHausaufgaben.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-secondary">task_alt</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Aufgaben</span>
+        </a>
+        <a href="../mobile-lernkarten/MobileLernkarten.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-secondary">style</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Lernkarten</span>
+        </a>
+        <a href="../mobile-gmail-abgabe/MobileGmailAbgabe.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-primary">mail</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Gmail</span>
+        </a>
+        <a href="../mobile-whatsapp-fokus/MobileWhatsAppFokus.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-secondary">chat</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">WhatsApp</span>
+        </a>
+        <a href="../mobile-einstellungen-datenschutz/MobileEinstellungenDatenschutz.html" class="depth-well rounded-lg p-2.5 flex flex-col items-center gap-1.5 text-center">
+          <span class="depth-icon-tile w-10 h-10 rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-xl text-light-on-surface">settings</span></span>
+          <span class="font-label text-label-sm text-light-on-surface">Einstell.</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pokéball Launcher (einziger Zugang zur verknüpften Vollbild-App) -->
+  <button type="button" id="btn-pokeball-toggle" onclick="openPokeballApp()" aria-label="Pokéball-App öffnen" title="Pokéball • App verknüpfen oder öffnen" class="fixed bottom-20 right-3 z-40 w-12 h-12 rounded-full pokeball-btn pokeball-inactive flex items-center justify-center active:scale-95">
+    <span class="w-4 h-4 rounded-full pokeball-core block"></span>
+    <span id="pogo-live-dot" class="hidden absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white shadow animate-pulse" aria-hidden="true"></span>
+  </button>
+
+  <!-- Vollbild Pokémon-App (minimiert hinter $koolZZ.HS, läuft unterbrechungsfrei weiter) -->
+  <section id="pokeball-fullscreen-app" aria-label="Vollbild Pokéball-App" aria-hidden="true" class="hidden fixed inset-0 z-[95] bg-[#081226] text-white flex flex-col transition-all duration-300 overflow-y-auto">
+    <!-- Ansicht 1: Einmalige App-Verknüpfung am Eingang -->
+    <div id="pokeball-link-view" class="flex-1 flex flex-col justify-between p-5 max-w-md mx-auto w-full gap-5">
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full pokeball-btn inline-flex items-center justify-center shrink-0">
+            <span class="w-3 h-3 rounded-full pokeball-core block"></span>
+          </span>
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 block">Einmalige Einrichtung</span>
+            <h2 class="font-headline text-lg font-bold leading-tight text-white">App mit Pokéball verknüpfen</h2>
+          </div>
+        </div>
+        <button type="button" onclick="closePokeballModalOnly()" aria-label="Abbrechen" class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <p class="font-body text-sm text-slate-300 leading-relaxed">
+          Wähle einmalig eine App aus. Beim Tippen auf den Pokéball startet sie im Vollbild und läuft beim Minimieren unsichtbar hinter <span class="font-bold text-white">$koolZZ.HS</span> weiter.
+        </p>
+
+        <div id="pokeball-app-choices" class="flex flex-col gap-2.5 mt-1">
+          <button type="button" onclick="selectLinkApp(&#39;Pokémon GO&#39;, &#39;Niantic • GPS &amp; AR Schulhof&#39;, this)" data-app="Pokémon GO" class="link-app-opt w-full text-left p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-500/15 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl pokeball-btn inline-flex items-center justify-center shrink-0">
+                <span class="w-3.5 h-3.5 rounded-full pokeball-core block"></span>
+              </span>
+              <div>
+                <span class="font-title text-sm font-bold text-white block">Pokémon GO</span>
+                <span class="font-body text-xs text-emerald-200">Niantic • GPS &amp; AR Schulhof</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-emerald-400" aria-hidden="true">check_circle</span>
+          </button>
+
+          <button type="button" onclick="selectLinkApp(&#39;Pokémon TCG Pocket&#39;, &#39;Sammelkarten &amp; Kämpfe&#39;, this)" data-app="Pokémon TCG Pocket" class="link-app-opt w-full text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-amber-300" aria-hidden="true">style</span>
+              </span>
+              <div>
+                <span class="font-title text-sm font-bold text-white block">Pokémon TCG Pocket</span>
+                <span class="font-body text-xs text-slate-300">Sammelkarten &amp; Kämpfe</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-white/30" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" onclick="selectLinkApp(&#39;Pokémon Sleep&#39;, &#39;Fokus &amp; Ruhe-Tracker&#39;, this)" data-app="Pokémon Sleep" class="link-app-opt w-full text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-sky-300" aria-hidden="true">bedtime</span>
+              </span>
+              <div>
+                <span class="font-title text-sm font-bold text-white block">Pokémon Sleep</span>
+                <span class="font-body text-xs text-slate-300">Fokus &amp; Ruhe-Tracker</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-white/30" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pb-4 flex flex-col gap-2">
+        <button type="button" onclick="confirmLinkAndLaunch()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-label text-sm font-bold shadow-lg shadow-emerald-950/50 active:scale-95 transition">
+          Einmalig verknüpfen &amp; Vollbild starten
+        </button>
+        <p class="text-center font-mono text-[11px] text-slate-400">Danach öffnet der Pokéball direkt diese App.</p>
+      </div>
+    </div>
+
+    <!-- Ansicht 2: Verknüpfte Vollbild-App (läuft beim Minimieren hinter dem Schul-Bildschirm weiter) -->
+    <div id="pokeball-active-view" class="hidden flex-1 flex flex-col justify-between p-4 max-w-md mx-auto w-full gap-4">
+      <!-- Topbar -->
+      <header class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-full pokeball-btn inline-flex items-center justify-center shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full pokeball-core block"></span>
+          </span>
+          <div class="min-w-0">
+            <span id="pogo-linked-title" class="font-title text-sm font-bold text-white block truncate">Pokémon GO</span>
+            <span class="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Läuft live im Hintergrund</span>
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="minimizePokeballApp()" class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-white font-label text-xs font-semibold inline-flex items-center gap-1 hover:bg-white/25 active:scale-95">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">remove</span>
+            <span>Minimieren</span>
+          </button>
+          <button type="button" onclick="stopPokeballApp()" class="px-2.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 font-label text-xs font-semibold hover:bg-rose-500/30 active:scale-95">
+            Beenden
+          </button>
+        </div>
+      </header>
+
+      <!-- Vollbild GPS-Karte & Wild-Encounter -->
+      <div class="flex-1 flex flex-col justify-center gap-4">
+        <div class="relative rounded-3xl p-4 border border-emerald-400/30 bg-gradient-to-b from-[#102a43] via-[#0d2238] to-[#081526] shadow-2xl overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 border border-white/15 font-mono text-[11px] text-emerald-300">
+              <span class="material-symbols-outlined text-xs" aria-hidden="true">my_location</span>
+              <span>Schulhof • GPS aktiv</span>
+            </span>
+            <span id="pogo-timer" class="px-2.5 py-1 rounded-full bg-black/40 border border-white/15 font-mono text-xs text-sky-300 tabular-nums">00:00</span>
+          </div>
+
+          <!-- Encounter Arena -->
+          <div class="py-6 flex flex-col items-center text-center gap-3">
+            <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400/25 to-sky-500/25 border-2 border-emerald-400/60 flex items-center justify-center shadow-lg">
+              <span class="material-symbols-outlined text-5xl text-emerald-300" aria-hidden="true" data-original-icon="catching_pokemon">circle</span>
+              <span id="pogo-caught-badge" class="absolute -top-1 -right-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[10px] font-bold">Gefangen: 0</span>
+            </div>
+            <div>
+              <h3 id="pogo-wild-name" class="font-headline text-2xl font-bold text-white">Evoli • WP 412</h3>
+              <p id="pogo-wild-sub" class="font-body text-xs text-slate-300 mt-0.5">In der Nähe • PokéStop Schulhof</p>
+            </div>
+            <button type="button" onclick="catchWildPokemon()" class="mt-1 px-7 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-red-600 text-white font-label text-sm font-bold shadow-lg shadow-rose-950/50 active:scale-95 transition">
+              Fangen
+            </button>
+          </div>
+
+          <p id="pogo-catch-feedback" class="text-center font-mono text-[11px] text-emerald-300 min-h-[16px]"></p>
+        </div>
+
+        <!-- Live Hintergrund-Statistiken (laufen auch minimiert weiter) -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl p-3 bg-white/10 border border-white/15">
+            <span class="font-label text-[11px] text-slate-300 block">Schritte (Live)</span>
+            <span id="pogo-steps" class="font-mono text-lg font-bold text-white tabular-nums">1.538</span>
+          </div>
+          <div class="rounded-2xl p-3 bg-white/10 border border-white/15">
+            <span class="font-label text-[11px] text-slate-300 block">Ei-Brüter</span>
+            <span id="pogo-egg-km" class="font-mono text-lg font-bold text-emerald-300 tabular-nums">1,52 / 5,00 km</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Hinweis -->
+      <footer class="pb-3 flex flex-col items-center gap-2 text-center">
+        <p class="font-body text-xs text-slate-400">
+          Beim <span class="text-white font-semibold">Minimieren</span> verschwindet dieses Fenster hinter <span class="text-white font-semibold">$koolZZ.HS</span>, läuft aber ununterbrochen weiter. Nur über den Pokéball wieder öffnbar.
+        </p>
+        <button type="button" onclick="resetLinkedApp()" class="font-mono text-[11px] text-sky-300 underline">
+          Verknüpfte App wechseln
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Mobile Bottom Dock (390px passend, 6 Icons) -->
+  <footer class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40">
+    <nav aria-label="Handy-Dock" class="depth-dock inline-flex items-center gap-2 px-3 py-2 rounded-2xl">
+      <a href="../mobile-dashboard/MobileDashboard.html" aria-label="Dashboard" class="depth-cta w-10 h-10 rounded-xl text-light-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+      </a>
+      <a href="../mobile-fachbuch-reader/MobileFachbuchReader.html" aria-label="Fachbuch" class="depth-icon-tile w-10 h-10 rounded-xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl text-light-primary" aria-hidden="true">menu_book</span>
+      </a>
+      <a href="../mobile-ce-lernordner/MobileCELernordner.html" aria-label="CE-Ordner" class="depth-icon-tile w-10 h-10 rounded-xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl text-light-tertiary" aria-hidden="true">folder_open</span>
+      </a>
+      <a href="../mobile-hausaufgaben/MobileHausaufgaben.html" aria-label="Hausaufgaben" class="depth-icon-tile w-10 h-10 rounded-xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl text-light-secondary" aria-hidden="true">task_alt</span>
+      </a>
+      <a href="../mobile-stundenplan/MobileStundenplan.html" aria-label="Stundenplan" class="depth-icon-tile w-10 h-10 rounded-xl flex flex-col items-center justify-center">
+        <span class="font-label text-[9px] text-light-primary leading-none">Di</span>
+        <span class="font-title text-sm text-light-on-surface leading-none tabular-nums">8</span>
+      </a>
+      <a href="../mobile-scanner/MobileScanner.html" aria-label="Scanner" class="depth-icon-tile w-10 h-10 rounded-xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl text-light-on-surface" aria-hidden="true">document_scanner</span>
+      </a>
+    </nav>
+  </footer>
+
+  <!-- Style 09: Liquid Smoke Trip Fullscreen Startup Intro Overlay -->
+  <div id="liquid-smoke-intro-overlay" class="hidden fixed inset-0 z-[90] bg-[#05070e] flex items-center justify-center overflow-hidden">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-CI7GeD5nfVeQpSPzvVnCA_y17pvbUMcdm0Xn--sq0U1EXlIVFqGXvNwvabE37U-Uugc5MKtshOJ2LIv0LfBzLms5WjbjzH-6wiJSn2eODcmwHQVWOR0Nramjhq5fCRbtHVMYLp9TUziA37mmPv4O2sjslcayQ8VikE1mQ6kMTM45vM2cA-srdqSjRa-EWzvm4m7Lks2dxZ8FVhC_mJi1LddINbJ26Jwcdv26Mac9EfjgWVdm0J7FU3g" alt="$koolZZ.HS 3D Team" class="ls-bg-img absolute inset-0 w-full h-full object-cover object-center contrast-125 saturate-150 opacity-0">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/90 z-10"></div>
+    <div class="absolute inset-0 pointer-events-none z-10" style="background:radial-gradient(circle at 25% 30%,rgba(168,85,247,0.32),transparent 50%),radial-gradient(circle at 75% 70%,rgba(16,185,129,0.26),transparent 50%);"></div>
+    <div class="relative z-20 mt-48 flex flex-col items-center gap-2 text-center px-6">
+      <div class="ls-title text-4xl font-extrabold leading-none text-white opacity-0" style="font-family:&#39;Syne&#39;,sans-serif;text-shadow:0 6px 26px rgba(0,0,0,0.9),0 0 28px #a855f7;"><span class="text-[#a855f7]">$</span>koolZZ<span class="text-[#10b981]">.HS</span></div>
+      <div class="ls-sub font-mono text-xs uppercase tracking-[0.22em] text-[#38bdf8] opacity-0">Lernwerkbank • PFA 26.27B</div>
+    </div>
+    <div class="fixed bottom-6 right-4 z-30 flex items-center gap-2">
+      <button type="button" onclick="playLiquidSmokeIntro()" class="px-3.5 py-2 rounded-full border border-white/30 bg-[#0a0f1c]/80 text-white text-xs font-bold backdrop-blur-md">↻ Replay</button>
+      <button type="button" onclick="closeLiquidSmokeIntro()" class="px-3.5 py-2 rounded-full border border-[#c084fc] bg-[#a855f7] text-white text-xs font-bold shadow-lg">Zum Dashboard →</button>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="15b18c286c5fc325===../../images/fachbuch_offen_spread_2.jpg|||148c3b792786e694===../../images/fachbuch_offen_spread.jpg">
+    const mobSpreads = [
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrBIkf-lovCTSUsRhWq2UuUIZNljdu3BRTONJRQO7EmBjfb9-3mYYZXLWZGxANwTN0gnYbN5b09A6huAqXbDbMfqtxYb61bvqQBCuJKX9vQDYEDfnifKYYtINdRadtIXjuMh1xO8uzYeGtoBYm-0Xtybto2Nnffnt-FSVjy6GK5gCzuXoJajWe4RgZDYvUlV760EQh4Tzl2FyGSZpziGoEzqCT610zBEkazSICTYpA2IXB4QgtAnoTBZgebHBqfpJ55w', label: 'S. 14–15', page: '14 / 688 S.' },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkxMpEgM4_pN8f3UXovdasd7d9TE12Den1BvFUFwgSU7AppUVtRuX77ZuZJ8KFvXT2sGyIvDRheQQY18_1jvFhRqyUukv8qBeSKVmB2DHz6MjTgtEhqpv9csnZdmKFl4uAeNUNzH2CupUGssj9dljR71jJKpPrWOiRQUMEf7CB8Xz4TkPXhjFCctklbwx90l8Fz7KQZJnguYJ5tkRNQWo2wu8S6vj3KaFXMybYpbO0XFFFF6S9ECR1QRcAeKCdhw', label: 'S. 6–7', page: '6 / 688 S.' }
+    ];
+    let mobSpreadIdx = 0;
+    function flipMobSpread(dir) {
+      mobSpreadIdx = (mobSpreadIdx + dir + mobSpreads.length) % mobSpreads.length;
+      const s = mobSpreads[mobSpreadIdx];
+      document.getElementById('mob-book-spread').src = s.img;
+      document.getElementById('mob-spread-label').textContent = s.label;
+      document.getElementById('mob-book-page').textContent = s.page;
+    }
+    let lsTimer = null;
+    function playLiquidSmokeIntro() {
+      const el = document.getElementById('liquid-smoke-intro-overlay');
+      if (!el) return;
+      clearTimeout(lsTimer);
+      el.classList.remove('hidden', 'playing');
+      void el.offsetWidth;
+      el.classList.add('playing');
+      lsTimer = setTimeout(closeLiquidSmokeIntro, 4200);
+    }
+    function closeLiquidSmokeIntro() {
+      const el = document.getElementById('liquid-smoke-intro-overlay');
+      if (!el) return;
+      clearTimeout(lsTimer);
+      el.classList.add('hidden');
+      el.classList.remove('playing');
+    }
+
+    const POGO_STORAGE_KEY = 'skoolzz_pokeball_linked_app';
+    let pendingLinkApp = 'Pokémon GO';
+    let linkedApp = null;
+    try {
+      linkedApp = localStorage.getItem(POGO_STORAGE_KEY);
+    } catch (_) {}
+
+    let pogoRunning = false;
+    let pogoSeconds = 0;
+    let pogoSteps = 1538;
+    let pogoEggKm = 1.52;
+    let pogoCaught = 0;
+    let pogoInterval = null;
+    const pogoWildList = [
+      { name: 'Evoli • WP 412', sub: 'In der Nähe • PokéStop Schulhof' },
+      { name: 'Pikachu • WP 385', sub: 'Schulhof • Sonnig' },
+      { name: 'Glumanda • WP 518', sub: 'Sportplatz • Aktiv' },
+      { name: 'Schiggy • WP 440', sub: 'Pausenhof • Klar' }
+    ];
+    let pogoWildIdx = 0;
+
+    function formatPogoTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function syncPokeballButtonState() {
+      const btn = document.getElementById('btn-pokeball-toggle');
+      const dot = document.getElementById('pogo-live-dot');
+      if (!btn || !dot) return;
+      if (pogoRunning) {
+        btn.classList.remove('pokeball-inactive');
+        dot.classList.remove('hidden');
+        btn.title = (linkedApp || 'Pokémon GO') + ' läuft im Hintergrund — tippen zum Öffnen';
+      } else {
+        btn.classList.add('pokeball-inactive');
+        dot.classList.add('hidden');
+        btn.title = linkedApp ? linkedApp + ' öffnen' : 'Pokéball • App einmalig verknüpfen';
+      }
+    }
+
+    function updatePogoUI() {
+      const timerEl = document.getElementById('pogo-timer');
+      const stepsEl = document.getElementById('pogo-steps');
+      const eggEl = document.getElementById('pogo-egg-km');
+      const caughtEl = document.getElementById('pogo-caught-badge');
+      if (timerEl) timerEl.textContent = formatPogoTime(pogoSeconds);
+      if (stepsEl) stepsEl.textContent = pogoSteps.toLocaleString('de-DE');
+      if (eggEl) eggEl.textContent = pogoEggKm.toFixed(2).replace('.', ',') + ' / 5,00 km';
+      if (caughtEl) caughtEl.textContent = 'Gefangen: ' + pogoCaught;
+    }
+
+    function startPogoBackgroundLoop() {
+      if (pogoInterval) return;
+      pogoRunning = true;
+      syncPokeballButtonState();
+      pogoInterval = setInterval(() => {
+        pogoSeconds += 1;
+        pogoSteps += 2;
+        if (pogoSeconds % 5 === 0 && pogoEggKm < 5.0) {
+          pogoEggKm = Math.min(5.0, +(pogoEggKm + 0.01).toFixed(2));
+        }
+        updatePogoUI();
+      }, 1000);
+    }
+
+    function selectLinkApp(appName, _desc, btnEl) {
+      pendingLinkApp = appName;
+      document.querySelectorAll('.link-app-opt').forEach(el => {
+        el.className = 'link-app-opt w-full text-left p-3.5 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-between gap-3 transition';
+        const icon = el.querySelector('.material-symbols-outlined:last-child');
+        if (icon) {
+          icon.textContent = 'radio_button_unchecked';
+          icon.className = 'material-symbols-outlined text-white/30';
+        }
+      });
+      if (btnEl) {
+        btnEl.className = 'link-app-opt w-full text-left p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-500/15 flex items-center justify-between gap-3 transition';
+        const icon = btnEl.querySelector('.material-symbols-outlined:last-child');
+        if (icon) {
+          icon.textContent = 'check_circle';
+          icon.className = 'material-symbols-outlined text-emerald-400';
+        }
+      }
+    }
+
+    function showLinkedFullscreenApp() {
+      const overlay = document.getElementById('pokeball-fullscreen-app');
+      const linkView = document.getElementById('pokeball-link-view');
+      const activeView = document.getElementById('pokeball-active-view');
+      const titleEl = document.getElementById('pogo-linked-title');
+      if (titleEl) titleEl.textContent = linkedApp || 'Pokémon GO';
+      linkView.classList.add('hidden');
+      activeView.classList.remove('hidden');
+      overlay.classList.remove('hidden', 'pokeball-behind');
+      overlay.setAttribute('aria-hidden', 'false');
+      startPogoBackgroundLoop();
+      updatePogoUI();
+    }
+
+    function confirmLinkAndLaunch() {
+      linkedApp = pendingLinkApp || 'Pokémon GO';
+      try {
+        localStorage.setItem(POGO_STORAGE_KEY, linkedApp);
+      } catch (_) {}
+      showLinkedFullscreenApp();
+    }
+
+    function openPokeballApp() {
+      const overlay = document.getElementById('pokeball-fullscreen-app');
+      const linkView = document.getElementById('pokeball-link-view');
+      const activeView = document.getElementById('pokeball-active-view');
+      if (!overlay) return;
+      if (linkedApp) {
+        showLinkedFullscreenApp();
+      } else {
+        activeView.classList.add('hidden');
+        linkView.classList.remove('hidden');
+        overlay.classList.remove('hidden', 'pokeball-behind');
+        overlay.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    function minimizePokeballApp() {
+      const overlay = document.getElementById('pokeball-fullscreen-app');
+      if (!overlay) return;
+      // Verschiebt das Vollbild-Fenster hinter die Schul-App, während der Loop ununterbrochen weiterläuft
+      overlay.classList.add('pokeball-behind');
+      overlay.setAttribute('aria-hidden', 'true');
+      syncPokeballButtonState();
+    }
+
+    function closePokeballModalOnly() {
+      const overlay = document.getElementById('pokeball-fullscreen-app');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function stopPokeballApp() {
+      clearInterval(pogoInterval);
+      pogoInterval = null;
+      pogoRunning = false;
+      pogoSeconds = 0;
+      const overlay = document.getElementById('pokeball-fullscreen-app');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('pokeball-behind');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      syncPokeballButtonState();
+    }
+
+    function resetLinkedApp() {
+      linkedApp = null;
+      try {
+        localStorage.removeItem(POGO_STORAGE_KEY);
+      } catch (_) {}
+      const linkView = document.getElementById('pokeball-link-view');
+      const activeView = document.getElementById('pokeball-active-view');
+      if (activeView) activeView.classList.add('hidden');
+      if (linkView) linkView.classList.remove('hidden');
+    }
+
+    function catchWildPokemon() {
+      pogoCaught += 1;
+      const caughtName = pogoWildList[pogoWildIdx].name.split(' • ')[0];
+      pogoWildIdx = (pogoWildIdx + 1) % pogoWildList.length;
+      const next = pogoWildList[pogoWildIdx];
+      document.getElementById('pogo-wild-name').textContent = next.name;
+      document.getElementById('pogo-wild-sub').textContent = next.sub;
+      document.getElementById('pogo-catch-feedback').textContent = caughtName + ' gefangen! Weiter im Hintergrund…';
+      updatePogoUI();
+    }
+  </script>
+
+</body></html>
